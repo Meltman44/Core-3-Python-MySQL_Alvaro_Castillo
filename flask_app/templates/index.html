@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    
+    <section class="registro">
+
+        <h1>Registro</h1>
+
+        {% with mensajes = get_flashed_messages(category_filter=["registro"]) %}
+            {% if mensajes %}
+                {% for mensaje in mensajes %}
+                    <div class="alert alert-success" role="alert">
+                        {{ mensaje }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form action="/registro" method="POST">
+            <label>Nombre</label>
+            <input type="text" name="nombre" placeholder="requerido">
+
+            <label>Apellido</label>
+            <input type="text" name="apellido" placeholder="requerido">
+
+            <label>E-mail</label>
+            <input type="email" name="email" placeholder="requerido">
+
+            <label>Contraseña</label>
+            <input type="password" name="password" placeholder="requerido">
+
+            <label>Confirme Contraseña</label>
+            <input type="password" name="confirm_password" placeholder="requerido">
+
+            <label>Fecha de Nacimiento</label>
+            <input type="date" name="fecha_nacimiento" placeholder="requerido">
+
+            <label>Género</label>
+            <select name="genero">
+            <option value="">Selecciona...</option>
+            <option value="masculino">Masculino</option>
+            <option value="femenino">Femenino</option>
+            <option value="otro">Otro</option>
+            </select>
+
+            <label>Tipo de cuenta</label>
+            <div>
+                <input type="radio" id="personal" name="tipo_cuenta" value="personal">
+                <label for="personal">Personal</label>
+
+                <input type="radio" id="empresarial" name="tipo_cuenta" value="empresarial">
+                <label for="empresarial">Empresarial</label>
+            </div>
+
+            <div>
+                <input type="checkbox" id="terminos" name="terminos" value="aceptado">
+                <label for="terminos">Acepto los términos y condiciones</label>
+            </div>
+
+            <button type="submit">Registrar</button>
+        </form>
+    </section>
+
+    <section class="login">
+
+        <h1>Iniciar Sesión</h1>
+
+        {% with mensajes = get_flashed_messages(category_filter=["login"]) %}
+            {% if mensajes %}
+                {% for mensaje in mensajes %}
+                    <div class="alert alert-danger" role="alert">
+                        {{ mensaje }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form action="/login" method="POST">
+            <label>E-mail</label>
+            <input type="email" name="email" placeholder="requerido">
+
+            <label>Contraseña</label>
+            <input type="password" name="password" placeholder="requerido">
+
+            <button type="submit">Iniciar Sesión</button>
+        </form>
+    </section>
+</body>
+</html>
